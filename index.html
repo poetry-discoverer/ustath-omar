@@ -450,7 +450,7 @@ section .wrap{perspective:1100px}
 .t-item:last-child{padding-bottom:0}
 .t-item::before{content:"";position:absolute;left:-34px;top:22px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--line);box-shadow:0 0 0 5px rgba(221,215,201,.25);transition:border-color .45s,background .45s,box-shadow .45s}
 .t-item.active::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 6px rgba(220,167,68,.18)}
-.t-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;transform:rotateX(8deg) scale(.985);transform-origin:top center;opacity:.8;transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s,border-color .5s,opacity .5s}
+.t-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;transform:rotateX(8deg) scale(.985);transform-origin:top center;transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s,border-color .5s,opacity .5s}
 .t-item.active .t-card{transform:translateY(-3px);border-color:rgba(220,167,68,.65);box-shadow:0 18px 40px rgba(9,32,18,.12);opacity:1}
 .t-year{display:inline-block;border:1px solid var(--gold);color:var(--gold-text);font-weight:700;font-size:.75rem;padding:4px 14px;border-radius:999px;letter-spacing:1.4px;margin-bottom:9px;text-transform:uppercase}
 .t-card h3{font-size:1.12rem;font-weight:700;color:var(--green)}
@@ -465,29 +465,6 @@ section .wrap{perspective:1100px}
   .tl-bar,.tl-count{margin-left:0}
 }
 
-/* Try section: sample lesson + booking wizard */
-.try-grid{display:grid;grid-template-columns:minmax(0,620px);justify-content:center;margin-top:48px;align-items:stretch}
-.try-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 24px;display:flex;flex-direction:column;min-height:430px}
-.try-tag{display:inline-block;align-self:flex-start;border:1px solid var(--gold);color:var(--gold-text);font-weight:700;font-size:.72rem;padding:4px 13px;border-radius:999px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:14px}
-.try-card h3{font-size:1.25rem;font-weight:700;color:var(--green);margin-bottom:8px}
-.try-card .try-sub{color:var(--ink-soft);font-size:.92rem;font-weight:500;margin-bottom:18px}
-.lesson-rule{background:var(--cream);border:1px dashed rgba(220,167,68,.6);border-radius:12px;padding:14px 16px;font-size:.9rem;color:var(--ink-soft);font-weight:500;margin-bottom:16px}
-.lesson-rule b{color:var(--green)}
-.lesson-ayah{font-size:1.5rem;color:var(--green);text-align:center;padding:10px 0 4px;font-weight:700}
-.lesson-q{font-weight:700;color:var(--ink);font-size:.98rem;margin:10px 0 14px}
-.opts{display:grid;gap:9px}
-.opt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-family:var(--font-body),sans-serif;font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color .3s,background .3s}
-.opt:hover{border-color:rgba(12,61,34,.4)}
-.opt:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
-.opt.correct{border-color:#2e7d46;background:rgba(46,125,70,.10)}
-.opt.wrong{border-color:#b0483a;background:rgba(176,72,58,.08)}
-.opt:disabled{cursor:default;opacity:.85}
-.opt .dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;border:2px solid var(--line)}
-.opt.correct .dot{border-color:#2e7d46;background:#2e7d46}
-.opt.wrong .dot{border-color:#b0483a;background:#b0483a}
-.lesson-fb{margin-top:14px;font-size:.9rem;font-weight:500;color:var(--ink-soft);min-height:44px}
-.lesson-fb b{color:var(--green)}
-.try-cta{margin-top:auto;padding-top:16px}
 .try-cta .btn{width:100%;text-align:center}
 
 /* Courses */
@@ -509,7 +486,7 @@ section .wrap{perspective:1100px}
 .course.open .course-toggle .arr{transform:rotate(90deg)}
 
 @media (prefers-reduced-motion:reduce){
-  .tl-btn,.tl-btn::before,.tl-btn b,.tl-bar i,.t-item::before,.t-card,.opt,.goal-chip,.wiz-dot{transition:none!important}
+  .tl-btn,.tl-btn::before,.tl-btn b,.tl-bar i,.t-item::before,.t-card,.goal-chip,.wiz-dot{transition:none!important}
   .t-card,.t-item.active .t-card{transform:none;opacity:1}
   .btn:hover,.btn:active{transform:none;box-shadow:none}
 }
@@ -614,45 +591,39 @@ section .wrap{perspective:1100px}
 <section id="pillars">
   <div class="wrap">
     <div class="kicker">What I teach</div>
-    <h2 class="sec-title">The five <span class="it">pillars</span></h2>
+    <h2 class="sec-title">The four <span class="it">pillars</span></h2>
     <div class="divider">✦</div>
     <div class="goal-filter" role="group" aria-label="Filter tracks by goal">
       <button class="goal-chip" type="button" data-goal="all" aria-pressed="true">All tracks</button>
-      <button class="goal-chip" type="button" data-goal="tajweed" aria-pressed="false">Quran &amp; Tajweed</button>
+      <button class="goal-chip" type="button" data-goal="quran-memorization" aria-pressed="false">Quran Memorization</button>
+      <button class="goal-chip" type="button" data-goal="quran-recitation" aria-pressed="false">Quran Recitation</button>
       <button class="goal-chip" type="button" data-goal="arabic" aria-pressed="false">Arabic</button>
-      <button class="goal-chip" type="button" data-goal="english" aria-pressed="false">English</button>
       <button class="goal-chip" type="button" data-goal="islamic" aria-pressed="false">Islamic Studies</button>
     </div>
 
     <div class="pillars">
-      <div class="pillar" data-goal="tajweed">
+      <div class="pillar" data-goal="quran-memorization">
         <span class="glyph">۝</span>
         <div class="num">01</div>
-        <h3>Quran Recitation &amp; Tajweed</h3>
-        <p>From your first letters to fluent, precise recitation. We correct every sound at its makhraj (the exact point where each letter is formed), apply the rules of tajweed one by one, and build the confidence to recite aloud — in prayer and in public.</p>
+        <h3>Quran Memorization</h3>
+        <p>A memorization plan built around your capacity: tilawah, hifz and mastery, with a revision system that protects what you have already learned, so your memorization grows steadily and stays with you for life.</p>
       </div>
-      <div class="pillar" data-goal="tajweed">
+      <div class="pillar" data-goal="quran-recitation">
         <span class="glyph">۝</span>
         <div class="num">02</div>
-        <h3>Hifz Memorization</h3>
-        <p>A memorization plan built around your capacity, with a revision system that protects what you have already learned — so your hifz (Quran memorization) grows steadily and stays with you for life.</p>
-      </div>
-      <div class="pillar" data-goal="tajweed">
-        <span class="glyph">۝</span>
-        <div class="num">03</div>
-        <h3>Qa'idah Nuraniyah</h3>
-        <p>A beginner reading method that teaches each letter and vowel from zero. Letters, vowels and joined words build up patiently until the Mushaf itself opens up — the foundation every confident reciter started with.</p>
+        <h3>Quran Recitation</h3>
+        <p>From your first letters to fluent, precise recitation. We correct every sound at its makhraj (the exact point where each letter is formed), apply the rules of tajweed one by one (noon sakinah, meem sakinah, mudood and more), and build the confidence to recite aloud, in prayer and in public.</p>
       </div>
       <div class="pillar" data-goal="arabic">
         <span class="glyph">۝</span>
-        <div class="num">04</div>
-        <h3>Arabic Language</h3>
+        <div class="num">03</div>
+        <h3>Arabic</h3>
         <p>From the alphabet to real reading, writing and conversation — Arabic explained clearly in English, at your pace, whether your goal is study, work or understanding the Quran.</p>
       </div>
       <div class="pillar" data-goal="islamic">
         <span class="glyph">۝</span>
-        <div class="num">05</div>
-        <h3>Islamic Studies for Children</h3>
+        <div class="num">04</div>
+        <h3>Islamic Studies</h3>
         <p>Aqidah, worship, seerah and good manners in short, warm lessons children actually look forward to — so their deen grows alongside their reading.</p>
       </div>
     </div>
@@ -666,7 +637,22 @@ section .wrap{perspective:1100px}
     <div class="divider">✦</div>
     <div class="course-grid">
       <div class="course">
-        <h3>Quran Reading &amp; Tajweed</h3>
+        <h3>Quran Memorization</h3>
+        <div class="course-meta"><span class="lvl">From zero to advanced</span><span>Weekly lessons</span><span>Plan set after your trial</span></div>
+        <ul>
+          <li>A memorization plan built around your capacity and pace</li>
+          <li>A revision system that protects what you have memorized</li>
+          <li>Recitation corrected as you memorize, letter by letter</li>
+          <li>Steady progress toward completing your hifz</li>
+        </ul>
+        <div class="course-more">
+          <p><b>How it runs:</b> one-on-one live lessons. You recite from memory, I correct in real time, and every new portion is tied to a revision routine so nothing slips away.</p>
+          <p><b>Who it is for:</b> complete beginners starting hifz, students who memorized and want to strengthen it, and anyone aiming to finish the Quran.</p>
+        </div>
+        <button class="course-toggle" type="button" aria-expanded="false"><span class="arr">▸</span> Details</button>
+      </div>
+      <div class="course">
+        <h3>Quran Recitation</h3>
         <div class="course-meta"><span class="lvl">From zero to advanced</span><span>Weekly lessons</span><span>Plan set after your trial</span></div>
         <ul>
           <li>Correct every letter at its makhraj (point of articulation)</li>
@@ -680,8 +666,8 @@ section .wrap{perspective:1100px}
         </div>
         <button class="course-toggle" type="button" aria-expanded="false"><span class="arr">▸</span> Details</button>
       </div>
-      <div class="course">
-        <h3>Arabic for Non-Native Speakers</h3>
+            <div class="course">
+        <h3>Arabic</h3>
         <div class="course-meta"><span class="lvl">From zero to advanced</span><span>Weekly lessons</span><span>Plan set after your trial</span></div>
         <ul>
           <li>The alphabet and reading, from zero</li>
@@ -695,22 +681,7 @@ section .wrap{perspective:1100px}
         </div>
         <button class="course-toggle" type="button" aria-expanded="false"><span class="arr">▸</span> Details</button>
       </div>
-      <div class="course">
-        <h3>English Conversation</h3>
-        <div class="course-meta"><span class="lvl">Beginner to upper-intermediate</span><span>Weekly lessons</span><span>Plan set after your trial</span></div>
-        <ul>
-          <li>Real conversation practice from the first lesson</li>
-          <li>Pronunciation and natural sentence rhythm</li>
-          <li>Grammar learned through use, not memorized rules</li>
-          <li>Confidence speaking in study, work and travel</li>
-        </ul>
-        <div class="course-more">
-          <p><b>How it runs:</b> TEFL-certified conversation lessons shaped around the situations you actually face.</p>
-          <p><b>Who it is for:</b> learners who understand some English and want to speak it with confidence.</p>
-        </div>
-        <button class="course-toggle" type="button" aria-expanded="false"><span class="arr">▸</span> Details</button>
-      </div>
-      <div class="course">
+            <div class="course">
         <h3>Islamic Studies</h3>
         <div class="course-meta"><span class="lvl">From zero, children and adults</span><span>Weekly lessons</span><span>Plan set after your trial</span></div>
         <ul>
@@ -725,22 +696,7 @@ section .wrap{perspective:1100px}
         </div>
         <button class="course-toggle" type="button" aria-expanded="false"><span class="arr">▸</span> Details</button>
       </div>
-      <div class="course">
-        <h3>Translation (Arabic ↔ English)</h3>
-        <div class="course-meta"><span class="lvl">Intermediate and up</span><span>Weekly lessons</span><span>Plan set after your trial</span></div>
-        <ul>
-          <li>Meaning-first translation, not word-for-word swapping</li>
-          <li>The classic Arabic–English pitfalls and how to avoid them</li>
-          <li>Vocabulary that grows by topic</li>
-          <li>Practice on real texts, with detailed feedback</li>
-        </ul>
-        <div class="course-more">
-          <p><b>How it runs:</b> you translate, we review together line by line, and each lesson builds a personal glossary.</p>
-          <p><b>Who it is for:</b> students with a base in both languages who want to translate accurately and naturally.</p>
-        </div>
-        <button class="course-toggle" type="button" aria-expanded="false"><span class="arr">▸</span> Details</button>
-      </div>
-    </div>
+          </div>
   </div>
 </section>
 
@@ -953,31 +909,6 @@ section .wrap{perspective:1100px}
 </section>
 
 
-<section id="try">
-  <div class="wrap">
-    <div class="kicker">Try it yourself</div>
-    <h2 class="sec-title">Try a <span class="it">lesson</span></h2>
-    <div class="divider">✦</div>
-    <div class="try-grid">
-      <div class="try-card" id="lessonCard">
-        <span class="try-tag">Free sample · No sign-up</span>
-        <h3>Try a mini-lesson</h3>
-        <p class="try-sub">This is how a tajweed rule is taught in class: the rule, an example from the Quran, then you apply it yourself.</p>
-        <div class="lesson-rule"><b>The rule: Iqlab (الإقلاب).</b> when a noon sakinah (نْ) or tanween is followed by the letter ba (ب), the noon sound turns into a light meem, held with a 2-beat ghunnah (nasal sound).</div>
-        <div class="lesson-ayah" lang="ar" dir="rtl">مِنْۢ بَعْدِ</div>
-        <p class="lesson-q">In the phrase above, a noon sakinah is followed by ba. What happens when you recite it?</p>
-        <div class="opts" id="lessonOpts">
-          <button class="opt" type="button" data-ok="0"><span class="dot"></span>Nothing changes: the noon is pronounced clearly as "n"</button>
-          <button class="opt" type="button" data-ok="1"><span class="dot"></span>The noon turns into a light "m" with a nasal ghunnah</button>
-          <button class="opt" type="button" data-ok="0"><span class="dot"></span>The noon is dropped completely</button>
-          <button class="opt" type="button" data-ok="0"><span class="dot"></span>The noon merges into the ba and doubles it</button>
-        </div>
-        <p class="lesson-fb" id="lessonFb" aria-live="polite"></p>
-        <div class="try-cta"><a class="btn btn-gold" href="#contact">Book a free trial lesson →</a></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="faq">
   <div class="wrap">
@@ -1271,27 +1202,6 @@ section .wrap{perspective:1100px}
     });
   });
 
-  // ===== v22: sample mini-lesson =====
-  var lessonOpts = document.getElementById('lessonOpts');
-  var lessonFb = document.getElementById('lessonFb');
-  if (lessonOpts) {
-    lessonOpts.addEventListener('click', function(e){
-      var btn = e.target.closest('.opt');
-      if (!btn || lessonOpts.dataset.done) return;
-      lessonOpts.dataset.done = '1';
-      var ok = btn.getAttribute('data-ok') === '1';
-      Array.prototype.forEach.call(lessonOpts.children, function(o){
-        o.disabled = true;
-        if (o.getAttribute('data-ok') === '1') o.classList.add('correct');
-      });
-      if (ok) {
-        lessonFb.innerHTML = '<b>Correct: this is iqlab.</b> The noon becomes a light meem with ghunnah. In class we train it on real ayat until it comes out naturally.';
-      } else {
-        btn.classList.add('wrong');
-        lessonFb.innerHTML = '<b>Not quite: this is iqlab.</b> The noon sakinah before ba turns into a light meem with a 2-beat ghunnah. The green answer shows the correct rule.';
-      }
-    });
-  }
 
 })();
 </script>
