@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://poetry-discoverer.github.io/ustath-omar/sitemap.xml
+Sitemap: https://ustadh-omar-mansour.github.io/ustath-omar/sitemap.xml
